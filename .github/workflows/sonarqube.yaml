@@ -1,0 +1,57 @@
+name: SonarQube Scan & Report
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  sonar_scan:
+    name: SonarQube Scan
+    runs-on: ubuntu-latest
+    
+    steps:
+      # Step 1: Checkout the source code
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          # Disables shallow clone for a more accurate analysis
+          fetch-depth: 0 
+
+      # Step 2: Run the SonarQube Scanner
+      # This action automatically detects and runs the SonarScanner
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@v2.2.0
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+        with:
+          args: >
+            -Dsonar.projectKey=my-project-key
+            -Dsonar.sources=.
+            -Dsonar.inclusions=**/*.js,**/*.ts,**/*.css,**/*.html,**/*.jsx,**/*.tsx
+
+      # Step 3: Fetch the SonarQube analysis report via API
+      # We use the SonarQube Web API to get the issues in JSON format.
+      - name: Fetch SonarQube Report
+        # This step is conditional and will only run if the previous step was successful
+        if: success()
+        run: |
+          # Use curl to call the SonarQube API and save the response to a file
+          # The -s flag makes curl silent, and -o redirects output to a file
+          # We use the SONAR_TOKEN for authentication and a query for the specific project
+          curl -s -u "${{ secrets.SONAR_TOKEN }}:" \
+            "${{ secrets.SONAR_HOST_URL }}/api/issues/search?componentKeys=my-project-key" \
+            > sonarqube_report.json
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+
+      # Step 4: Upload the JSON report as an artifact
+      - name: Upload SonarQube Report Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sonarqube-report-json
+          path: sonarqube_report.json
+          # This ensures the artifact is created even if the report is empty
+          if-no-files-found: ignore
