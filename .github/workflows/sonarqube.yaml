@@ -27,7 +27,7 @@ jobs:
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
         with:
           args: >
-            -Dsonar.projectKey=my-project-key
+            -Dsonar.projectKey=SonarQube
             -Dsonar.sources=.
             -Dsonar.inclusions=**/*.js,**/*.ts,**/*.css,**/*.html,**/*.jsx,**/*.tsx
 
