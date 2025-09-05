@@ -41,7 +41,7 @@ jobs:
           # The -s flag makes curl silent, and -o redirects output to a file
           # We use the SONAR_TOKEN for authentication and a query for the specific project
           curl -s -u "${{ secrets.SONAR_TOKEN }}:" \
-            "${{ secrets.SONAR_HOST_URL }}/api/issues/search?componentKeys=my-project-key" \
+            "${{ secrets.SONAR_HOST_URL }}/api/issues/search?componentKeys=SonarQube" \
             > sonarqube_report.json
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
