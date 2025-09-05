@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Redbus
 
 We have Cloned a bus ticketing and hiring platform called redbus.
@@ -128,3 +129,7 @@ In this project , we have tried to make a perfect clone of redbus.in.
  * Archana Singh
 
     * Github : [archana-sing](https://github.com/archana-sing)
+=======
+# SonarQube
+SonarQube-Demo
+>>>>>>> bfcf58ae3fa24bf069e408b11e11730fff2eefc3
